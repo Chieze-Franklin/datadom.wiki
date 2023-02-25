@@ -54,7 +54,9 @@ interface UserDefinition implements IdDefinition {
   name: String;
   email: String;
   // 'profile' is like a foreign key to the 'id' field in ProfileDefinition
-  // the name of the relationship
+  // the name of the relationship is 'user_profile'
+  // relationships need to have names because 2 models can have multiple relationships between them
+  // the names help us know what field on one model is related to a field on the other model
   profile: Relationship<'user_profile', One<ProfileDefinition, 'id'>>;
   // one-to-many relationship
   // no need to specify the field of ActionDefinition to reference
@@ -83,6 +85,8 @@ interface TeamDefinition implements IdDefinition {
 const domain = new Domain();
 const userModel = new Model<UserDefinition>('User', domain);
 const profileModel = new Model<ProfileDefinition>('Profile', domain);
+const actionModel = new Model<ActionDefinition>('Action', domain);
+const teamModel = new Model<TeamDefinition>('Team', domain);
 ```
 
 
@@ -90,6 +94,7 @@ const profileModel = new Model<ProfileDefinition>('Profile', domain);
 
 
 ```ts
-type Relationship<k extends string, > = Record<k,  
-type One<T, K extends keyof T = keyof T>
+type Relationship<K extends string, T extends One | Many> = { [K]: T }
+type One<T, K extends keyof T = keyof T> = { definition: T, fields: K, type: 'one' }
+type Many<T, K extends keyof T = keyof T> = { definition: T, fields: K, type: 'many' }
 ```
