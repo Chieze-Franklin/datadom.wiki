@@ -97,4 +97,16 @@ const teamModel = new Model<TeamDefinition>('Team', domain);
 type Relationship<K extends string, T extends One | Many> = { [K]: T }
 type One<T, K extends keyof T = keyof T> = { definition: T, fields: K, type: 'one' }
 type Many<T, K extends keyof T = keyof T> = { definition: T, fields: K, type: 'many' }
+
+interface OneOrMany<T, K extends keyof T = keyof T> {
+  <T, K>(): { definition: T, fields: K, type: 'one' | 'many' }
+}
+
+function OneFunc<T, K extends keyof T = keyof T>() {
+  return ({
+    definition: T,
+    fields: K,
+    type: 'one',
+  });
+}
 ```
