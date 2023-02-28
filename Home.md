@@ -1,23 +1,21 @@
-Welcome to the bizdom wiki!
+This package is designed to help you capture your business domains, domain models, and domain rules.
 
-This package is designed to help you capture your business domain, domain models and domain rules.
+## Goals
+
+The primary goal of this project
 
 ## Installation
 
 ```bash
-npm i bizdom
-```
-
-```ts
-import { Domain } from 'bizdom';
+npm i @datadom/core
 ```
 
 ## Domain
 
-This is the object that represents the implementation of your business domain, with its models and rules.
+This represents the implementation of your business domain, with its models and rules.
 
 ```ts
-import { Domain } from 'bizdom';
+import { Domain } from '@datadom/core';
 
 const domain = new Domain();
 ```
