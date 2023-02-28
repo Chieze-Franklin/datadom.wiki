@@ -1,8 +1,13 @@
-This package is designed to help you capture your business domains, domain models, and domain rules.
+This package is designed to help you capture your business domains, domain models, domain rules, and domain logic.
 
 ## Goals
 
-The primary goal of this project
+The primary goal of this project is to create a technology-agnostic way of representing business domains (with their models, rules, and logic) so that projects can be built in a truly [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) manner. By doing so:
+
+- We can produce code that's easier to picture because we use explicit models, rules, and logic.
+- We can produce clean code with obvious layers of abstraction and reduced dependencies on tools.
+- We can produce domain-specific code that can be used anywhere (frontend, backend, mobile, etc.) because there is a very clear distinction between _our domain ideas_ and _the tools used in implementing those ideas_.
+- We can easily define domain boundaries, which is useful whether you are working on a monolith or a microservice.
 
 ## Installation
 
@@ -12,7 +17,7 @@ npm i @datadom/core
 
 ## Domain
 
-This represents the implementation of your business domain, with its models and rules.
+This represents the problem space your project occupies and provides a solution to.
 
 ```ts
 import { Domain } from '@datadom/core';
@@ -20,21 +25,25 @@ import { Domain } from '@datadom/core';
 const domain = new Domain();
 ```
 
-## Domain Models
+## Models
 
-These represent your business domain models.
-Models are created with model definitions, which are representations of their shapes.
+These represent your business entities. Models are created from model definitions, which are representations of their shapes.
 
 ```ts
-import { Domain, Model, ModelDefinition } from 'bizdom';
+import { ID, Domain, Model, ModelDefinition } from '@datadom/core';
 
-interface UserDefinition implements ModelDefinition {
-  name: String;
-  email: String;
+class AchievementDefinition implements ModelDefinition {
+  id?: ID;
+  issueDate?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
+  deletedAt?: Date;
 }
 
+const achievementModel = new Model<AchievementDefinition>(AchievementDefinition);
+
 const domain = new Domain();
-const userModel = new Model<UserDefinition>('User', domain);
+domain.addModel('achievement', achievementModel);
 ```
 
 ## Relationships
@@ -42,7 +51,7 @@ const userModel = new Model<UserDefinition>('User', domain);
 Relationships between models can also be captured in model definitions.
 
 ```ts
-import { Domain, Model, ModelDefinition, Relationship, One, Many } from 'bizdom';
+import { Domain, Model, ModelDefinition, Relationship, One, Many } from '@datadom/core';
 
 interface IdDefinition implements ModelDefinition {
   id: String;
