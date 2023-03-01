@@ -47,6 +47,56 @@ const domain = new Domain();
 domain.addModel('achievement', achievementModel);
 ```
 
+## Attributes
+
+Fields in models can be annotated with custom attributes. This is useful for specifying information that may not be derived from TypeScript's type system.
+
+Attributes are applied on fields using the `@attribute` decorator. The decorated field has to be a [getter function](https://www.typescriptlang.org/docs/handbook/2/classes.html#getters--setters).
+
+```ts
+import { attribute } from '.';
+import { ModelDefinition } from '..';
+import { Domain, ID } from '../..';
+
+class BiteDefinition implements ModelDefinition {
+  @attribute({ primaryKey: true })
+  @attribute({ allowNull: false, autoIncrement: true })
+  get id(): ID | undefined {
+    return;
+  }
+  type: String = 'survey';
+  @attribute({ max: 3000 })
+  get title(): String | undefined {
+    return;
+  }
+  optional: Boolean = false;
+  published: Boolean = false;
+}
+```
+
+You can add multiple `@attribute` decorators to a field. They will all be merged together, with the top attributes overriding the bottom attributes.
+
+```ts
+// this configuration
+
+@attribute({ allowNull: true, autoIncrement: true })
+@attribute({ allowNull: false, autoIncrement: false })
+get id(): ID | undefined {
+  return;
+}
+
+// is equivalent to
+
+@attribute({ allowNull: true, autoIncrement: true })
+get id(): ID | undefined {
+  return;
+}
+```
+
+// discuss how this changes the type of the getter
+
+// try to use technology-agnostic attributes
+
 ## Relationships
 
 Relationships between models can also be captured in model definitions.
