@@ -3,9 +3,7 @@ Fields in models can be decorated with custom attributes. This is useful for spe
 Attributes are applied on fields using the `@attribute` decorator. The decorated field has to be a [getter function](https://www.typescriptlang.org/docs/handbook/2/classes.html#getters--setters).
 
 ```ts
-import { attribute } from '.';
-import { ModelDefinition } from '..';
-import { ID } from '../..';
+import { attribute, ID, ModelDefinition } from '@datadom/core';
 
 class BiteDefinition implements ModelDefinition {
   @attribute({ primaryKey: true })
