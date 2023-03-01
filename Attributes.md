@@ -68,10 +68,10 @@ You may get and set the values of the decorated field using the auto-generated `
 
 ```ts
 const biteInstance = new BiteDefinition();
-(biteInstance.id as any).set("12345")
-console.log(biteInstance.id as any).get()) // "12345"
+(biteInstance.id as any).set('12345')
+console.log(biteInstance.id as any).get()) // '12345'
 ```
 
-Note that when saving to a data store `biteInstance.id` will be saved as a simple value (in this case it will be saved as `"12345"`).
+Note that when saving to a data store `biteInstance.id` will be saved as a simple value (in this case it will be saved as `'12345'`).
 
 To keep your domain models as technology-agnostic as possible, try not to use attributes that are overly specific to given technologies.
