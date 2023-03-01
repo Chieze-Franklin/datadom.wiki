@@ -26,6 +26,8 @@ import { Domain } from '@datadom/core';
 const domain = new Domain();
 ```
 
+[Read more ➡️ ](/domain)
+
 ## Models
 
 These represent your business entities. Models are created from model definitions, which are representations of their shapes.
