@@ -26,7 +26,7 @@ import { Domain } from '@datadom/core';
 const domain = new Domain();
 ```
 
-[Read more ➡️ ](/domain)
+[Read more ➡️](https://github.com/Chieze-Franklin/datadom/wiki/Domain)
 
 ## Models
 
@@ -49,16 +49,18 @@ const domain = new Domain();
 domain.addModel('achievement', achievementModel);
 ```
 
+[Read more ➡️](https://github.com/Chieze-Franklin/datadom/wiki/Models)
+
 ## Attributes
 
-Fields in models can be annotated with custom attributes. This is useful for specifying information that may not be derived from TypeScript's type system.
+Fields in models can be decorated with custom attributes. This is useful for specifying information that may not be derived from TypeScript's type system.
 
 Attributes are applied on fields using the `@attribute` decorator. The decorated field has to be a [getter function](https://www.typescriptlang.org/docs/handbook/2/classes.html#getters--setters).
 
 ```ts
 import { attribute } from '.';
 import { ModelDefinition } from '..';
-import { Domain, ID } from '../..';
+import { ID } from '../..';
 
 class BiteDefinition implements ModelDefinition {
   @attribute({ primaryKey: true })
@@ -78,26 +80,22 @@ class BiteDefinition implements ModelDefinition {
 
 You can add multiple `@attribute` decorators to a field. They will all be merged together, with the top attributes overriding the bottom attributes.
 
+Attributes applied to a field can be gotten during runtime by calling the auto-generated `attributes` field on the decorated field.
+
 ```ts
-// this configuration
-
-@attribute({ allowNull: true, autoIncrement: true })
-@attribute({ allowNull: false, autoIncrement: false })
-get id(): ID | undefined {
-  return;
-}
-
-// is equivalent to
-
-@attribute({ allowNull: true, autoIncrement: true })
-get id(): ID | undefined {
-  return;
-}
+const biteInstance = new BiteDefinition();
+console.log(biteInstance.id as any).attributes) // { allowNull: false, autoIncrement: true, primaryKey: true }
 ```
 
-// discuss how this changes the type of the getter
+You may get and set the values of the decorated field using the auto-generated `get` and `set methods on the field.
 
-// try to use technology-agnostic attributes
+```ts
+const biteInstance = new BiteDefinition();
+(biteInstance.id as any).set("12345")
+console.log(biteInstance.id as any).get()) // "12345"
+```
+
+[Read more ➡️](https://github.com/Chieze-Franklin/datadom/wiki/Attributes)
 
 ## Relationships
 
