@@ -99,7 +99,7 @@ Note that when saving to a data store `biteInstance.id` will be saved as a simpl
 
 ## Relationships
 
-Relationships between models can also be captured in model definitions.
+Relationships between models can also be captured in model definitions. Fields in a model definition that serve as _foreign keys_ should be decorated with the `@relationship` decorator.
 
 ## Reading and Writing Data
 
