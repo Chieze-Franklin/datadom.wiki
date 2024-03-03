@@ -13,4 +13,5 @@ async function entityMustHaveId(arg) {
   return arg && !!(arg.id);
 }
 
-domain
+domain.addRule('save', entityMustHaveId);
+```
