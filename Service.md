@@ -60,3 +60,8 @@ domain.$('character').pre('save', (data, next) => {
 });
 domain.$('character').on('saved', () => console.log('This event handler runs after an entity is saved by the repository'));
 ```
+
+## Methods Added by a Service
+
+- `create(data: SaveInput<T>): Promise<T>`: This method is an alias for `save(data: SaveInput<T>): Promise<T>`
+- `createInstance(data: SaveInput<T>): Promise<T>`: This method returns an instance of the model. Instances contain the same fields as models but also contain additional methods like `delete()` and `update()`
