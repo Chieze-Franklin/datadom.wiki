@@ -9,8 +9,8 @@ import { Domain } from '@datadom/core';
 
 const domain = new Domain();
 
-async function entityMustHaveId(arg) {
-  return !!(arg?.input?.id);
+async function entityMustHaveId(data) {
+  return !!(data?.id);
 }
 
 domain.addRule('save', entityMustHaveId);
