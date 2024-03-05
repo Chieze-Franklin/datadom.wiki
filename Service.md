@@ -37,7 +37,7 @@ domain.$('character').addRule('save', (data) => {
   console.log('This rule runs before an entity is saved by the repository');
 
   // ensure that the entity to be saved has a "name" field
-  return !!(data?.input?.name);
+  return !!(data?.name);
 });
 domain.$('character').pre('save', (data, next) => {
   console.log('This hook/middleware runs before an entity is saved by the repository');
