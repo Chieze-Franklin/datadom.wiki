@@ -1,0 +1,1 @@
+A model instance is an object with the same fields as the model but with additional methods like `delete()` and `update()`.
