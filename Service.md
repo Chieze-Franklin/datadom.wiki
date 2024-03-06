@@ -115,3 +115,9 @@ domain.$('character').on('error', (error: RepositoryMethodFailedError) => {
   logger.error('The original error is:', error.error);
 });
 ```
+
+To make a listener run only once, you can add it using `once` instead of `on`.
+
+```ts
+domain.$('character').once('error', (error) => logger.error('Logging an error only once', error));
+```
