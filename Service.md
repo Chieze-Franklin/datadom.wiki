@@ -66,6 +66,27 @@ domain.$('character').on('saved', () => console.log('This event handler runs aft
 - `create(data: SaveInput<T>): Promise<T>`: This method is an alias for `save(data: SaveInput<T>): Promise<T>`
 - `createInstance(data: SaveInput<T>): Promise<Instance<T>>`: This method returns an [instance](https://github.com/Chieze-Franklin/datadom/wiki/Instance) of the model. Instances contain the same fields as models but also contain additional methods like `delete()` and `update()`
 
+## Rules
+
+A rule is a function that resolves to boolean values and is executed before a repository operation.
+A resolved value of `false` means the rule is violated, and the repository operation should not continue.
+
+Rules can be attached to a service using `addRule` and `addRuleOnce`.
+
+```ts
+import { Domain } from '@datadom/core';
+
+const domain = new Domain();
+
+async function entityMustHaveId(data) {
+  return !!(data?.id);
+}
+
+domain.addRule('save', entityMustHaveId);
+```
+
+The rule `entityMustHaveId` will be executed whenever a repository wants to _save_ an entity.
+
 ## Events
 
 Services emit events after the successful completion of repository operations. Event listeners receive the input argument as well as the result of the repository operation.
