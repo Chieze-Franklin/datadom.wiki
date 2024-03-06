@@ -87,6 +87,49 @@ domain.$('character').addRule('save', entityMustHaveId);
 
 The rule `entityMustHaveId` will be executed whenever a repository wants to _save_ an entity.
 
+## Hooks
+
+Hooks (also called middleware) are functions which are passed control during execution of repository operations. Hooks are executed in the order in which they are added, with each hook having the ability to pass control to the next hook or to return a result without calling the next hook. If a hook throws an error, the entire operation fails with a thrown error of type `RepositoryMethodFailedError`.
+
+Hooks can be attached before the repository action using `pre` or after the repository action using `post`.
+
+### Pre Hooks
+
+Pre hooks are added using the `pre` method (or the `addPreHook` method.) Pre hooks run before the repository method and accept the same arguments the repository method accepts, followed by a `next` argument that represents the next hook in the chain.
+
+```ts
+domain.$('character').pre('save',(data, next) => {
+  console.log('The data to be saved is:', data);
+  // To pass control to the next hook, call "next" with or without passing "data" as an argument
+  return next(); // same as: return next(data);
+});
+```
+
+Pre hooks can alter the incoming arguments before they finally get to the repository method.
+
+```ts
+domain.$('character').pre('save',(data, next) => {
+  // Modify "data" before passing it to the next hook
+  const modifiedData = { ...data, newField: 'This field was added in a hook' };
+  return next(modifiedData);
+});
+```
+
+Pre hooks can return a result without calling the next hook or the repository method.
+
+```ts
+domain.$('character').pre('save',(data, next) => {
+  // Modify "data" before passing it to the next hook
+  const modifiedData = { ...data, newField: 'This field was added in a hook' };
+  return modifiedData;
+});
+
+const result = await domain.$('character').save({ name: 'Test Character' });
+console.log(result); // { name: 'Test Character', newField: 'This field was added in a hook' }
+```
+
+### Post Hooks
+
 ## Events
 
 Services emit events after the successful completion of repository operations. Event listeners receive the input argument as well as the result of the repository operation.
