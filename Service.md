@@ -71,7 +71,7 @@ domain.$('character').on('saved', () => console.log('This event handler runs aft
 A rule is a function that resolves to boolean values and is executed before a repository operation.
 A resolved value of `false` means the rule is violated, and the repository operation should not continue.
 
-Rules can be attached to a service using `addRule` and `addRuleOnce`.
+Rules can be attached to a service using `addRule` (for rules that are to run multiple times) and `addRuleOnce` (for rules that are to run only once).
 
 ```ts
 import { Domain } from '@datadom/core';
@@ -82,7 +82,7 @@ async function entityMustHaveId(data) {
   return !!(data?.id);
 }
 
-domain.addRule('save', entityMustHaveId);
+domain.$('character').addRule('save', entityMustHaveId);
 ```
 
 The rule `entityMustHaveId` will be executed whenever a repository wants to _save_ an entity.
