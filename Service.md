@@ -68,10 +68,29 @@ domain.$('character').on('saved', () => console.log('This event handler runs aft
 
 ## Events
 
-Services emit events after
+Services emit events after the successful completion of repository operations. Event listeners receive the input argument as well as the result of the repository operation.
 
-Services emit `error` events whenever an operation fails.
+```ts
+domain.$('character').on('save', (input, result) => {
+  console.log('The repository "save" method was called with the input:', input);
+  console.log('The result of the operation is:', result);
+});
+```
+
+Services emit `error` events whenever a repository operation fails. Event listeners receive error objects.
 
 ```ts
 domain.$('character').on('error', (error) => logger.error('An error occurred', error));
+```
+
+The error object is an instance of `RepositoryMethodFailedError` and exposes a `method` that tells what repository operation threw the error.
+
+```ts
+import { RepositoryMethodFailedError } from '@datadom/core';
+
+domain.$('character').on('error', (error: RepositoryMethodFailedError) => {
+  logger.error('The repository method that threw the error is:', error.method);
+  logger.error('The error message is:', error.message);
+  logger.error('The original error is:', error.error);
+});
 ```
