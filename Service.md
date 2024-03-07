@@ -55,7 +55,7 @@ various repository operations. This helps the repository methods to concerned wi
 have to worry about preconditions, checks, and side effects.
 
 ```ts
-domain.$('character').on('saving', () => console.log('This event handler runs before an entity is saved by the repository'));
+domain.$('character').on('save', () => console.log('This event handler runs before an entity is saved by the repository'));
 domain.$('character').addRule('save', (data) => {
   console.log('This rule runs before an entity is saved by the repository');
 
