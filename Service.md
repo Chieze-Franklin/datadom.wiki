@@ -102,6 +102,8 @@ import { Domain } from '@datadom/core';
 
 const domain = new Domain();
 
+domain.createService('character');
+
 async function entityMustHaveId(data) {
   return !!(data?.id);
 }
