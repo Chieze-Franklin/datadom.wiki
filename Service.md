@@ -11,6 +11,7 @@ import { CharacterRepository } from './characters';
 
 const domain = new Domain();
 
+domain.createService('character');
 domain.registerRepository('character', new CharacterRepository());
 ```
 
